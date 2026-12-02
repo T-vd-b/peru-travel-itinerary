@@ -1,57 +1,1194 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f1e9">
-<title>Peru, Slowly — A 19-Day Journey</title>
+<title>Peru — March 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-:root{--ink:#252d27;--muted:#69736b;--paper:#f5f1e9;--cream:#e9e2d5;--rust:#b96c4d;--olive:#727b5b;--line:#dcd5c9;--white:#fffdf8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit}.serif,h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}.topbar{height:66px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(245,241,233,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{font-family:'Playfair Display';font-size:21px;letter-spacing:.02em}.brand span{color:var(--rust)}nav{display:flex;gap:26px;font-size:12px;letter-spacing:.11em;text-transform:uppercase}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--rust)}.hero{min-height:590px;display:grid;grid-template-columns:1.02fr .98fr;padding:54px 6vw 60px;gap:5vw;align-items:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--rust);font-weight:700}.hero h1{font-size:clamp(54px,7vw,100px);line-height:.98;margin:20px 0}.hero h1 em{color:var(--rust);font-weight:400}.intro{font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}.meta{display:flex;gap:30px;margin:32px 0 0}.meta div{border-top:1px solid var(--line);padding-top:12px}.meta strong{display:block;font-family:'Playfair Display';font-size:22px;font-weight:500}.meta small{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.hero-photo{height:490px;position:relative;overflow:hidden;border-radius:48% 48% 4px 4px;background:#a9a28c}.hero-photo img{width:100%;height:100%;object-fit:cover}.photo-label{position:absolute;bottom:18px;left:18px;background:var(--white);padding:12px 16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.section{padding:82px 6vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}.section h2{font-size:clamp(36px,4vw,54px);margin:10px 0}.section-head p{max-width:390px;color:var(--muted);font-size:14px;line-height:1.7}.route{background:var(--ink);color:var(--white)}.route .eyebrow{color:#d39a7d}.route .section-head p{color:#c2c7bd}.route-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.place{border-top:1px solid #596158;padding-top:18px}.place .number{font-size:11px;color:#d39a7d;letter-spacing:.15em}.place h3{font-size:27px;margin:12px 0 6px}.place p{color:#c2c7bd;font-size:13px;line-height:1.6;margin:0}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.day-card{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:transform .2s}.day-card:hover{transform:translateY(-4px)}.day-card img{width:100%;height:190px;object-fit:cover;display:block}.day-content{padding:20px}.day-tag{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--rust);font-weight:700}.day-content h3{font-size:25px;margin:9px 0}.day-content p{font-size:13px;line-height:1.7;color:var(--muted);min-height:65px}.day-content a{font-size:11px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--rust);padding-bottom:4px}.day-detail{display:none;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--muted)}.day-card.open .day-detail{display:block}.toggle{border:0;background:none;color:var(--rust);padding:0;cursor:pointer;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.note{background:#e8e4d8;padding:26px 30px;margin-top:30px;display:flex;gap:18px;align-items:flex-start}.note strong{font-family:'Playfair Display';font-size:21px;font-weight:500;min-width:150px}.note p{margin:2px 0;color:var(--muted);font-size:13px;line-height:1.7}.budget-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.budget-list{display:grid;gap:0}.budget-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 0;font-size:14px}.budget-row input{width:100px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:right;font:inherit;color:var(--ink);font-weight:600}.total{display:flex;justify-content:space-between;align-items:center;margin-top:24px}.total span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.total strong{font-family:'Playfair Display';font-size:38px;font-weight:500;color:var(--rust)}.budget-copy{color:var(--muted);font-size:14px;line-height:1.8}.checklist{background:var(--cream)}.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.check-group h3{font-size:23px}.check-group label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:13px;color:var(--muted);cursor:pointer}.check-group input{accent-color:var(--olive);margin-top:2px}.footer{padding:55px 6vw;text-align:center;background:var(--ink);color:var(--white)}.footer h2{font-size:36px;margin:0 0 10px}.footer p{color:#c2c7bd;font-size:12px;letter-spacing:.08em}.smallprint{font-size:10px;color:#8f988e;margin-top:25px}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}@media(max-width:800px){nav{gap:12px;font-size:9px}.hero{grid-template-columns:1fr;padding-top:38px}.hero-photo{height:360px;grid-row:1}.hero h1{font-size:62px}.route-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}.days{grid-template-columns:1fr 1fr}.budget-wrap{grid-template-columns:1fr;gap:25px}.check-grid{grid-template-columns:1fr 1fr}}@media(max-width:540px){.topbar{padding:0 5vw}.brand{font-size:18px}nav a:nth-child(3){display:none}.hero{padding:25px 5vw 45px}.hero-photo{height:300px}.hero h1{font-size:55px}.meta{gap:18px}.section{padding:60px 5vw}.section-head{display:block}.route-grid,.days,.check-grid{grid-template-columns:1fr}.day-card img{height:220px}.note{display:block}.note strong{display:block;margin-bottom:10px}.budget-wrap{gap:18px}}
+:root {
+  --cream: #f7f5ef;
+  --paper: #fffefa;
+  --green: #293d32;
+  --sage: #829481;
+  --sand: #e7dfd0;
+  --rust: #b87958;
+  --text: #30362f;
+  --muted: #73796f;
+  --border: #dedfd6;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a { color: inherit; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(247,245,239,.96);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6%;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+}
+
+.nav-links a {
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 8%;
+  color: white;
+  background:
+    linear-gradient(0deg,rgba(15,30,22,.8),rgba(15,30,22,.08)),
+    url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+  background-color: var(--green);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(95px,17vw,220px);
+  margin: 10px 0 20px;
+  line-height: .95;
+}
+
+.hero-date {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 35px;
+}
+
+.hero-stats strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.hero-stats span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1200px;
+  padding: 0 35px;
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  scroll-margin-top: 60px;
+}
+
+.section-label {
+  color: var(--rust);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(34px,5vw,55px);
+  margin: 10px 0 25px;
+  color: var(--green);
+}
+
+.muted { color: var(--muted); }
+
+#map {
+  height: 480px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--sand);
+}
+
+.route-stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.route-stops button {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.route-stops button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.note {
+  border-left: 3px solid var(--rust);
+  padding: 14px 20px;
+  margin: 25px 0;
+  background: #eee9df;
+  font-size: 14px;
+}
+
+.region {
+  margin: 45px 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.region h3 {
+  font-size: 30px;
+  margin: 0;
+  color: var(--green);
+}
+
+.region span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 24px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 12px;
+}
+
+.day-date {
+  color: var(--rust);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.day-date strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.day h3 {
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.day p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.cost-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eeeee7;
+  font-size: 14px;
+}
+
+.cost-line:last-child { border-bottom: none; }
+
+.cost-line span:last-child {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  background: #e9eee5;
+  color: var(--green);
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-size: 11px;
+  margin: 5px 5px 10px 0;
+}
+
+.accommodation-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.hotel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hotel-top {
+  background: var(--green);
+  color: white;
+  padding: 22px;
+}
+
+.hotel-top h3 {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.hotel-body { padding: 22px; }
+
+.hotel-body p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.hotel-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: var(--green);
+  margin-top: 18px;
+}
+
+.hotel-price small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hotel-link {
+  display: inline-block;
+  font-size: 13px;
+  margin-top: 15px;
+  text-underline-offset: 4px;
+}
+
+.budget-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.chart-panel, .budget-panel {
+  background: var(--paper);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.chart-panel {
+  position: relative;
+  min-width: 0;
+}
+
+.chart-wrap {
+  max-width: 340px;
+  margin: auto;
+  position: relative;
+}
+
+.chart-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.chart-center strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--green);
+}
+
+.chart-center span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.budget-row {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 21px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.budget-controls {
+  margin-top: 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.budget-controls button {
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.budget-controls button.active {
+  background: var(--green);
+  color: white;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.summary-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.summary-card strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--green);
+}
+
+.summary-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--green);
+  color: #e3e7df;
+  padding: 35px 6%;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media(max-width:850px) {
+  .accommodation-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .budget-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width:550px) {
+  main { padding: 0 18px; }
+  nav { padding: 12px 18px; }
+  .nav-links { gap: 12px; font-size: 11px; }
+  .logo { font-size: 19px; }
+  .hero { min-height: 75vh; }
+  section { padding: 45px 0; }
+  #map { height: 380px; }
+  .day {
+    grid-template-columns: 48px 1fr;
+    gap: 15px;
+    padding: 17px;
+  }
+  .day-date strong { font-size: 32px; }
+  .day h3 { font-size: 21px; }
+  .cost-line { font-size: 12px; }
+  .accommodation-grid { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .region h3 { font-size: 25px; }
+  .chart-panel,.budget-panel { padding: 20px; }
+}
 </style>
 </head>
+
 <body>
-<header class="topbar"><div class="brand">somewhere<span>.</span>slowly</div><nav><a href="#route">The route</a><a href="#itinerary">Itinerary</a><a href="#budget">Budget</a><a href="#prepare">Prepare</a></nav></header>
+
+<nav>
+  <div class="logo">Peru 2027</div>
+  <div class="nav-links">
+    <a href="#route">Route</a>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#stays">Stays</a>
+    <a href="#budget">Budget</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">South America · 2027</div>
+    <h1>Peru</h1>
+    <div class="hero-date">1 — 19 March</div>
+    <div class="hero-stats">
+      <div><strong>19</strong><span>Days</span></div>
+      <div><strong>4</strong><span>Regions</span></div>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="hero">
- <div><div class="eyebrow">A personal travel journal · March 2027</div><h1>Peru,<br><em>slowly.</em></h1><p class="intro">Nineteen days moving from the Pacific coast to the high Andes. Desert dunes, white volcanic stone, mountain air and the ancient paths around Cusco. A journey designed to leave room for wonder.</p><div class="meta"><div><strong>19 days</strong><small>March 1–19, 2027</small></div><div><strong>4 regions</strong><small>Coast to Andes</small></div><div><strong>Solo trip</strong><small>Flexible pace</small></div></div></div>
- <div class="hero-photo"><img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=85" alt="Machu Picchu in the Andes"><div class="photo-label">Peru · 2027</div></div>
+
+<section id="route">
+  <div class="section-label">01 / Route</div>
+  <h2>Travel route</h2>
+
+  <div id="map"></div>
+  <div class="route-stops" id="routeButtons"></div>
+
+  <p class="muted" style="font-size:12px">
+    Lines indicate the order of destinations, not exact road routes.
+  </p>
+
+  <div class="note">
+    March is part of the rainy season in the Andes.
+    Mountain excursions, road transfers and the
+    Hidroelectrica route may be affected by weather.
+    Activities and travel dates may need to change.
+  </div>
 </section>
-<section class="section route" id="route"><div class="section-head"><div><div class="eyebrow">The journey</div><h2>From ocean to mountains.</h2></div><p>A southbound route through Peru's changing landscapes. The exact transport connections and overnight stops still need checking before booking.</p></div><div class="route-grid">
- <div class="place"><div class="number">01 / THE CAPITAL</div><h3>Lima</h3><p>Colonial streets, coastal cliffs, markets and a first taste of Peru.</p></div>
- <div class="place"><div class="number">02 / THE DESERT</div><h3>Huacachina</h3><p>Sand dunes, desert sunsets and the oasis at the edge of Ica.</p></div>
- <div class="place"><div class="number">03 / THE WHITE CITY</div><h3>Arequipa</h3><p>Volcanic scenery, beautiful architecture and the Colca region.</p></div>
- <div class="place"><div class="number">04 / THE ANDES</div><h3>Cusco</h3><p>Inca history, Sacred Valley landscapes and the road to Machu Picchu.</p></div>
-</div></section>
-<section class="section" id="itinerary"><div class="section-head"><div><div class="eyebrow">Day by day</div><h2>The itinerary.</h2></div><p>A first structure for the 19 days. Open each chapter for ideas. We can refine every day together before you rely on it for bookings.</p></div>
-<div class="days">
- <article class="day-card"><img src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=900&q=80" alt="Lima coastline"><div class="day-content"><div class="day-tag">Days 1–2 · March 1–2</div><h3>Lima</h3><p>Arrive, settle in and explore Peru's capital at a gentle pace.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: Miraflores cliff walk, Barranco neighbourhood, Plaza Mayor and the historic centre, Museo Larco, local markets and a ceviche lunch. Keep arrival day light and allow time for airport transfers.</div></div></article>
- <article class="day-card"><img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=900&q=80" alt="Huacachina desert dunes"><div class="day-content"><div class="day-tag">Days 3–5 · March 3–5</div><h3>Huacachina & Ica</h3><p>Trade the city for a desert oasis, dunes and the Paracas coast.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: travel south from Lima, sunset over the Huacachina dunes, a relaxed oasis morning, and consider a day trip to Paracas and the Ballestas Islands. Check tour operators and sea conditions close to travel.</div></div></article>
- <article class="day-card"><img src="https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=80" alt="Arequipa Peru architecture"><div class="day-content"><div class="day-tag">Days 6–9 · March 6–9</div><h3>Arequipa</h3><p>Explore the white city beneath the dramatic volcanoes.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: Santa Catalina Monastery, Plaza de Armas, viewpoints, local food and a day trip or overnight excursion towards Colca Canyon. Build in time to acclimatise and check altitude and excursion demands.</div></div></article>
- <article class="day-card"><img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=900&q=80" alt="Machu Picchu"><div class="day-content"><div class="day-tag">Days 10–12 · March 10–12</div><h3>Cusco</h3><p>Arrive in the Andes, acclimatise and discover the old Inca capital.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: take the first day slowly, explore the historic centre, San Blas, Qorikancha and nearby Inca sites. Cusco sits at high altitude; avoid scheduling strenuous activities immediately after arrival.</div></div></article>
- <article class="day-card"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80" alt="Andean mountain landscape"><div class="day-content"><div class="day-tag">Days 13–15 · March 13–15</div><h3>Sacred Valley</h3><p>Villages, terraces and mountain scenery beyond Cusco.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: Pisac, Ollantaytambo, Moray and the Maras salt terraces. Choose a route that doesn't rush between sites; confirm transport and entrance-ticket arrangements in advance.</div></div></article>
- <article class="day-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Mountain hiking trail"><div class="day-content"><div class="day-tag">Days 16–19 · March 16–19</div><h3>Machu Picchu & Cusco</h3><p>Finish with Peru's iconic archaeological site and a final day in Cusco.</p><button class="toggle" onclick="toggleCard(this)">Explore these days +</button><div class="day-detail">Ideas: travel to Aguas Calientes, visit Machu Picchu with the correct circuit and timed entry, return to Cusco and keep a buffer before your onward flight. Tickets and train schedules should be booked through official providers.</div></div></article>
-</div>
-<div class="note"><strong>A note on planning</strong><p>This is a design draft, not a confirmed booking plan. March can bring rainy-season conditions in the Andes. We'll verify current transport schedules, site access, weather, ticket availability and realistic travel times before finalising the daily order.</p></div>
+
+<section id="itinerary">
+  <div class="section-label">02 / Daily plan</div>
+  <h2>Itinerary</h2>
+  <p class="muted">
+    Activity and transport prices are estimates in USD.
+    Shared taxi costs are identified separately.
+  </p>
+
+  <div id="days"></div>
 </section>
-<section class="section" id="budget"><div class="section-head"><div><div class="eyebrow">The numbers</div><h2>Your travel budget.</h2></div><span class="pill">Editable estimates · EUR</span></div><div class="budget-wrap"><div><p class="budget-copy">Enter your own estimates below. The total updates automatically. These are blank planning placeholders, not researched prices or quotes.</p><div class="budget-list">
- <div class="budget-row"><label for="flight">International flights</label><input id="flight" type="number" min="0" value="0" oninput="calc()"></div>
- <div class="budget-row"><label for="transport">Transport within Peru</label><input id="transport" type="number" min="0" value="0" oninput="calc()"></div>
- <div class="budget-row"><label for="stay">Accommodation</label><input id="stay" type="number" min="0" value="0" oninput="calc()"></div>
- <div class="budget-row"><label for="food">Food & drinks</label><input id="food" type="number" min="0" value="0" oninput="calc()"></div>
- <div class="budget-row"><label for="activities">Activities & entrance fees</label><input id="activities" type="number" min="0" value="0" oninput="calc()"></div>
- <div class="budget-row"><label for="buffer">Extra / emergency buffer</label><input id="buffer" type="number" min="0" value="0" oninput="calc()"></div>
- </div><div class="total"><span>Estimated total</span><strong id="total">€0</strong></div></div><div><div class="eyebrow">A little reminder</div><h3 class="serif" style="font-size:32px">Leave room for the unexpected.</h3><p class="budget-copy">A useful budget includes more than the headline costs. Remember airport transfers, baggage fees, ATM charges, travel insurance, snacks, laundry and a buffer for changes. We'll add realistic daily estimates once the route is confirmed.</p></div></div></section>
-<section class="section checklist" id="prepare"><div class="section-head"><div><div class="eyebrow">Before you go</div><h2>The little checklist.</h2></div><p>Tick things off as you prepare. Your progress stays in this page while it remains open; it isn't saved to an account.</p></div><div class="check-grid">
- <div class="check-group"><h3>Documents</h3><label><input type="checkbox"> Passport validity checked</label><label><input type="checkbox"> Entry requirements checked</label><label><input type="checkbox"> Travel insurance arranged</label><label><input type="checkbox"> Flight details saved offline</label></div>
- <div class="check-group"><h3>Bookings</h3><label><input type="checkbox"> Accommodation researched</label><label><input type="checkbox"> Long-distance transport checked</label><label><input type="checkbox"> Machu Picchu ticket researched</label><label><input type="checkbox"> Airport transfers planned</label></div>
- <div class="check-group"><h3>Practical</h3><label><input type="checkbox"> Offline maps downloaded</label><label><input type="checkbox"> Bank cards and backup arranged</label><label><input type="checkbox"> Medication and first aid packed</label><label><input type="checkbox"> Layers for changing weather packed</label></div>
- </div></section>
+
+<section id="stays">
+  <div class="section-label">03 / Accommodation</div>
+  <h2>Where to stay</h2>
+
+  <p class="muted">
+    Recommended accommodation for two people.
+    Room prices are totals for the entire stay,
+    not nightly rates. Per-person prices are based
+    on sharing a private room.
+  </p>
+
+  <div class="accommodation-grid" id="hotels"></div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span>Total accommodation</span>
+      <strong id="hotelTotal">$454.62</strong>
+      <span>Two people</span>
+    </div>
+    <div class="summary-card">
+      <span>Per person</span>
+      <strong id="hotelPerson">$227.31</strong>
+      <span>18 nights</span>
+    </div>
+    <div class="summary-card">
+      <span>Average per night</span>
+      <strong id="hotelNight">$12.63</strong>
+      <span>Per person</span>
+    </div>
+  </div>
+</section>
+
+<section id="budget">
+  <div class="section-label">04 / Expenses</div>
+  <h2>Travel budget</h2>
+
+  <p class="muted">
+    Estimated costs excluding flights.
+    Unconfirmed activities and transport are included
+    as planning allowances.
+  </p>
+
+  <div class="budget-controls">
+    <button class="active" id="onePerson"
+      onclick="setPeople(1)">Per person</button>
+    <button id="twoPeople"
+      onclick="setPeople(2)">Two people</button>
+  </div>
+
+  <div class="budget-layout" style="margin-top:20px">
+    <div class="chart-panel">
+      <div class="chart-wrap">
+        <canvas id="budgetChart"></canvas>
+        <div class="chart-center">
+          <strong id="chartTotal"></strong>
+          <span id="chartLabel">Per person</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-panel">
+      <div id="budgetRows"></div>
+      <div class="total-row">
+        <span>Total estimate</span>
+        <span id="budgetTotal"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span>Food allowance</span>
+      <strong>$25</strong>
+      <span>Per person per day</span>
+    </div>
+    <div class="summary-card">
+      <span>Local transportation</span>
+      <strong>$60</strong>
+      <span>Per person, entire trip</span>
+    </div>
+    <div class="summary-card">
+      <span>Emergency fund</span>
+      <strong>$150</strong>
+      <span>Per person</span>
+    </div>
+  </div>
+
+  <div class="note">
+    Accommodation prices are based on the selected
+    private rooms. The Cusco accommodation budget
+    includes all seven nights from March 12–19.
+    No separate Aguas Calientes accommodation cost
+    has been added. Prices are subject to change.
+    The emergency fund is a reserve, not planned spending.
+  </div>
+
+  <p class="muted" style="font-size:12px">
+    Planning exchange rates: EUR 1 = USD 1.0856;
+    USD 1 = PEN 3.4821. December 2, 2026.
+    Actual payment amounts may differ.
+  </p>
+</section>
+
 </main>
-<footer class="footer"><h2>Go a little further.</h2><p>PERU · MARCH 2027 · A PERSONAL TRAVEL JOURNAL</p><div class="smallprint">A work in progress, made for the journey. Verify all prices, schedules, entry rules and opening hours before travel.</div></footer>
+
+<footer>
+  <span>Peru · March 2027</span>
+  <span>1–19 March</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
 <script>
-function toggleCard(btn){const card=btn.closest('.day-card');card.classList.toggle('open');btn.textContent=card.classList.contains('open')?'Close details −':'Explore these days +'}
-function calc(){const ids=['flight','transport','stay','food','activities','buffer'];const total=ids.reduce((s,id)=>s+(Number(document.getElementById(id).value)||0),0);document.getElementById('total').textContent='€'+total.toLocaleString('en-GB')}
+
+const money = n => new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+}).format(n);
+
+const eur = 1.0856;
+const pen = 1 / 3.4821;
+
+const itinerary = [
+  {
+    region: 'Lima',
+    range: 'March 1–3',
+    days: [
+      {
+        date: 1,
+        title: 'Arrival in Lima',
+        tags: ['Arrival','Miraflores'],
+        description: 'Arrive at Jorge Chávez International Airport. Transfer to the accommodation in Miraflores.',
+        costs: [
+          ['Airport transfer — shared vehicle', '$20.00']
+        ]
+      },
+      {
+        date: 2,
+        title: 'Explore Lima',
+        tags: ['Sightseeing','Archaeology'],
+        description: 'Visit Parque del Amor, walk along the Miraflores coastline and visit the Huaca Pucllana archaeological site.',
+        costs: [
+          ['Parque del Amor','Free'],
+          ['Huaca Pucllana entrance',money(15*pen)]
+        ]
+      }
+    ]
+  },
+  {
+    region: 'Paracas & Huacachina',
+    range: 'March 3–6',
+    days: [
+      {
+        date: 3,
+        title: 'Lima to Paracas',
+        tags: ['Bus','Approx. 4 hours'],
+        description: 'Travel south along the Pacific coast. Check in at the accommodation and explore Paracas.',
+        costs: [
+          ['Lima–Paracas bus — provisional fare',money(70*pen)]
+        ]
+      },
+      {
+        date: 4,
+        title: 'Ballestas Islands & Paracas Reserve',
+        tags: ['Marine wildlife','National reserve','Transfer'],
+        description: 'Morning boat tour to the Ballestas Islands, followed by a visit to Paracas National Reserve. Travel to Ica in the afternoon and take a taxi to Huacachina.',
+        costs: [
+          ['Ballestas Islands tour — allowance','$20.00'],
+          ['Paracas National Reserve — allowance','$20.00'],
+          ['Paracas–Ica bus (1–1.5 hours)','$15.00'],
+          ['Ica–Huacachina taxi — shared vehicle','$5.00']
+        ]
+      },
+      {
+        date: 5,
+        title: 'Huacachina',
+        tags: ['Desert','Sandboarding'],
+        description: 'Explore the oasis and surrounding dunes. Sunset dune buggy and sandboarding tour.',
+        costs: [
+          ['Dune buggy and sandboarding','$35.00']
+        ]
+      }
+    ]
+  },
+  {
+    region: 'Arequipa',
+    range: 'March 6–10',
+    days: [
+      {
+        date: 6,
+        title: 'Huacachina to Arequipa',
+        tags: ['Bus','Travel day'],
+        description: 'Take a taxi to Ica and continue by long-distance bus to Arequipa. Allow most of the day for travel; duration depends on the bus service.',
+        costs: [
+          ['Huacachina–Ica taxi — shared vehicle','$5.00'],
+          ['Ica–Arequipa bus','$50.00']
+        ]
+      },
+      {
+        date: 7,
+        title: 'Colca Canyon',
+        tags: ['Full-day tour','Wildlife'],
+        description: 'Visit Colca Canyon, Andean villages and viewpoints. Possibility of observing Andean condors.',
+        costs: [
+          ['Colca Canyon tour','$40.00'],
+          ['Entrance fees if excluded — allowance','$20.00']
+        ]
+      },
+      {
+        date: 8,
+        title: 'Ruta del Sillar',
+        tags: ['Geology','Approx. 5 hours'],
+        description: 'Visit the volcanic stone quarries and carved rock formations outside Arequipa. Explore the historic centre afterwards.',
+        costs: [
+          ['Sillar tour','$10.00']
+        ]
+      },
+      {
+        date: 9,
+        title: 'Salinas y Aguada Blanca',
+        tags: ['Nature reserve','Wildlife'],
+        description: 'Visit the high-altitude reserve, salt flats and lagoons. Possible sightings of vicuñas, llamas and flamingos.',
+        costs: [
+          ['Salinas y Aguada Blanca tour','$25.00']
+        ]
+      }
+    ]
+  },
+  {
+    region: 'Puno & Lake Titicaca',
+    range: 'March 10–12',
+    days: [
+      {
+        date: 10,
+        title: 'Arequipa to Puno',
+        tags: ['Bus','Approx. 5–6 hours'],
+        description: 'Travel to Puno on the shores of Lake Titicaca. Check in and allow time to adjust to the altitude.',
+        costs: [
+          ['Arequipa–Puno bus','$18.00']
+        ]
+      },
+      {
+        date: 11,
+        title: 'Lake Titicaca',
+        tags: ['Boat tour','Culture'],
+        description: 'Day tour on Lake Titicaca, with the exact island itinerary depending on the selected operator.',
+        costs: [
+          ['Lake Titicaca day tour','$25.00']
+        ]
+      }
+    ]
+  },
+  {
+    region: 'Cusco & Machu Picchu',
+    range: 'March 12–19',
+    days: [
+      {
+        date: 12,
+        title: 'Puno to Cusco',
+        tags: ['Bus','Approx. 8 hours'],
+        description: 'Travel from Puno to Cusco and check in at the accommodation.',
+        costs: [
+          ['Puno–Cusco bus','$25.00']
+        ]
+      },
+      {
+        date: 13,
+        title: 'Rest day in Cusco',
+        tags: ['Rest','Flexible'],
+        description: 'Rest, eat, recover from travelling and adjust to the altitude.',
+        costs: []
+      },
+      {
+        date: 14,
+        title: 'Explore Cusco',
+        tags: ['Sightseeing','Culture'],
+        description: 'Explore Plaza de Armas, San Blas, San Pedro Market and the historic centre.',
+        costs: [
+          ['Walking around the city','Free']
+        ]
+      },
+      {
+        date: 15,
+        title: 'Cusco to Aguas Calientes',
+        tags: ['Shared van','Walking','Full travel day'],
+        description: 'Travel by shared van from Cusco to Hidroelectrica, approximately 6–7 hours. Continue on foot to Aguas Calientes, approximately 10–11 km or 2–3.5 hours.',
+        costs: [
+          ['Hidroelectrica return transport — estimate','$35.00'],
+          ['Hidroelectrica–Aguas Calientes walk','Free']
+        ]
+      },
+      {
+        date: 16,
+        title: 'Machu Picchu',
+        tags: ['Archaeology','UNESCO World Heritage'],
+        description: 'Visit Machu Picchu. The entrance circuit and time slot must be selected when purchasing tickets.',
+        costs: [
+          ['Machu Picchu entrance — estimate','$50.00'],
+          ['Optional shuttle bus — return allowance','$24.00']
+        ]
+      },
+      {
+        date: 17,
+        title: 'Aguas Calientes to Cusco',
+        tags: ['Walking','Shared van'],
+        description: 'Walk back to Hidroelectrica and take the return transfer to Cusco. Confirm route conditions before departure.',
+        costs: [
+          ['Return transfer','Included in March 15 estimate']
+        ]
+      },
+      {
+        date: 18,
+        title: 'Rainbow Mountain',
+        tags: ['Hiking','High altitude'],
+        description: 'Day trip to Vinicunca, weather and altitude tolerance permitting.',
+        costs: [
+          ['Rainbow Mountain tour','$20.00'],
+          ['Entrance fees if excluded — allowance','$10.00']
+        ]
+      },
+      {
+        date: 19,
+        title: 'Departure from Cusco',
+        tags: ['Departure'],
+        description: 'Check out and transfer to Alejandro Velasco Astete International Airport.',
+        costs: [
+          ['Airport transfer','Local transport budget']
+        ]
+      }
+    ]
+  }
+];
+
+document.getElementById('days').innerHTML =
+  itinerary.map(region => `
+    <div class="region">
+      <h3>${region.region}</h3>
+      <span>${region.range}</span>
+    </div>
+    ${region.days.map(day => `
+      <article class="day">
+        <div class="day-date">
+          March
+          <strong>${String(day.date).padStart(2,'0')}</strong>
+        </div>
+        <div>
+          <h3>${day.title}</h3>
+          ${day.tags.map(tag =>
+            `<span class="tag">${tag}</span>`
+          ).join('')}
+          <p>${day.description}</p>
+          <div style="margin-top:12px">
+            ${day.costs.map(cost => `
+              <div class="cost-line">
+                <span>${cost[0]}</span>
+                <span>${cost[1]}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('')}
+  `).join('');
+
+const hotels = [
+  {
+    city: 'Lima',
+    name: 'The Secret Garden Miraflores',
+    dates: 'March 1–3',
+    nights: 2,
+    room: 'Private room · Shared bathroom',
+    total: 25.72 * eur,
+    alternative: 'Mixed dorm alternative: ' +
+      money(14.33*eur) + ' per person for the stay.'
+  },
+  {
+    city: 'Paracas',
+    name: 'El Capricho Paracas',
+    dates: 'March 3–4',
+    nights: 1,
+    room: 'Private room · Private bathroom',
+    total: 21 * eur
+  },
+  {
+    city: 'Huacachina',
+    name: 'Hospedaje Mayo Huacachina',
+    dates: 'March 4–6',
+    nights: 2,
+    room: 'Private room',
+    total: 50
+  },
+  {
+    city: 'Arequipa',
+    name: 'Le Foyer Arequipa',
+    dates: 'March 6–10',
+    nights: 4,
+    room: 'Private room · Shared bathroom',
+    total: 75 * eur
+  },
+  {
+    city: 'Puno',
+    name: "Inka's Rest Hostel",
+    dates: 'March 10–12',
+    nights: 2,
+    room: 'Private room · Shared bathroom',
+    total: 35 * eur
+  },
+  {
+    city: 'Cusco',
+    name: 'Hotel Waynapicchu',
+    dates: 'March 12–19',
+    nights: 7,
+    room: 'Private room · Breakfast included',
+    total: 216 * eur
+  }
+];
+
+document.getElementById('hotels').innerHTML =
+  hotels.map(hotel => `
+    <article class="hotel">
+      <div class="hotel-top">
+        <div class="eyebrow">${hotel.city}</div>
+        <h3>${hotel.name}</h3>
+      </div>
+      <div class="hotel-body">
+        <p><strong>${hotel.dates}</strong> ·
+          ${hotel.nights} ${hotel.nights===1?'night':'nights'}</p>
+        <p>${hotel.room}</p>
+        <div class="hotel-price">
+          ${money(hotel.total/2)}
+          <small>/ person</small>
+        </div>
+        <p>${money(hotel.total)} total for two people</p>
+        ${hotel.alternative ?
+          `<p class="muted" style="margin-top:12px">
+            ${hotel.alternative}</p>` : ''}
+        <a class="hotel-link"
+          href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(hotel.name+' '+hotel.city+' Peru')}"
+          target="_blank" rel="noopener">
+          View accommodation ↗
+        </a>
+      </div>
+    </article>
+  `).join('');
+
+const accommodationTotal =
+  hotels.reduce((sum,h) => sum+h.total,0);
+
+document.getElementById('hotelTotal').textContent =
+  money(accommodationTotal);
+document.getElementById('hotelPerson').textContent =
+  money(accommodationTotal/2);
+document.getElementById('hotelNight').textContent =
+  money(accommodationTotal/36);
+
+const budget = [
+  {
+    label: 'Accommodation',
+    value: accommodationTotal/2,
+    color: '#354d3d'
+  },
+  {
+    label: 'Intercity transportation',
+    value: 70*pen+15+50+18+25+35,
+    color: '#829481'
+  },
+  {
+    label: 'Activities & entrance fees',
+    value: 15*pen+20+20+35+40+20+10+25+25+50+24+20+10,
+    color: '#b87958'
+  },
+  {
+    label: 'Food',
+    value: 25*19,
+    color: '#d8b68c'
+  },
+  {
+    label: 'Uber & local taxis',
+    value: 60,
+    color: '#8799a6'
+  },
+  {
+    label: 'Emergency fund',
+    value: 150,
+    color: '#c4c6b8'
+  }
+];
+
+const chart = new Chart(
+  document.getElementById('budgetChart'), {
+    type: 'doughnut',
+    data: {
+      labels: budget.map(b => b.label),
+      datasets: [{
+        data: budget.map(b => b.value),
+        backgroundColor: budget.map(b => b.color),
+        borderColor: '#fffefa',
+        borderWidth: 3,
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '74%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: context =>
+              context.label + ': ' + money(context.raw)
+          }
+        }
+      }
+    }
+  }
+);
+
+function setPeople(people) {
+  const total = budget.reduce(
+    (sum,b) => sum+b.value*people,0
+  );
+
+  document.getElementById('budgetRows').innerHTML =
+    budget.map(b => `
+      <div class="budget-row">
+        <div class="dot" style="background:${b.color}"></div>
+        <span>${b.label}</span>
+        <strong>${money(b.value*people)}</strong>
+      </div>
+    `).join('');
+
+  document.getElementById('budgetTotal').textContent =
+    money(total);
+
+  document.getElementById('chartTotal').textContent =
+    '$'+Math.round(total).toLocaleString('en-US');
+
+  document.getElementById('chartLabel').textContent =
+    people===1?'Per person':'Two people';
+
+  document.getElementById('onePerson').classList.toggle(
+    'active',people===1
+  );
+  document.getElementById('twoPeople').classList.toggle(
+    'active',people===2
+  );
+
+  chart.data.datasets[0].data =
+    budget.map(b => b.value*people);
+
+  chart.update();
+}
+
+setPeople(1);
+
+const stops = [
+  {
+    name:'Lima',
+    coords:[-12.121,-77.030],
+    dates:'March 1–3'
+  },
+  {
+    name:'Paracas',
+    coords:[-13.835,-76.250],
+    dates:'March 3–4'
+  },
+  {
+    name:'Huacachina',
+    coords:[-14.087,-75.763],
+    dates:'March 4–6'
+  },
+  {
+    name:'Arequipa',
+    coords:[-16.3989,-71.535],
+    dates:'March 6–10'
+  },
+  {
+    name:'Puno',
+    coords:[-15.840,-70.021],
+    dates:'March 10–12'
+  },
+  {
+    name:'Cusco',
+    coords:[-13.517,-71.978],
+    dates:'March 12–15 & 17–19'
+  },
+  {
+    name:'Aguas Calientes',
+    coords:[-13.154,-72.525],
+    dates:'March 15–17'
+  },
+  {
+    name:'Machu Picchu',
+    coords:[-13.163,-72.545],
+    dates:'March 16'
+  }
+];
+
+const map = L.map('map',{
+  scrollWheelZoom:false
+});
+
+L.tileLayer(
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {
+    attribution:'&copy; OpenStreetMap contributors',
+    maxZoom:19
+  }
+).addTo(map);
+
+const markers = [];
+
+stops.forEach((stop,i) => {
+  const marker = L.circleMarker(stop.coords,{
+    radius:8,
+    color:'#fffefa',
+    weight:3,
+    fillColor:'#354d3d',
+    fillOpacity:1
+  }).addTo(map);
+
+  marker.bindPopup(
+    `<strong>${stop.name}</strong><br>${stop.dates}`
+  );
+
+  markers.push(marker);
+
+  const button = document.createElement('button');
+  button.textContent = stop.name;
+  button.onclick = () => {
+    map.flyTo(stop.coords,10);
+    marker.openPopup();
+  };
+  document.getElementById('routeButtons').appendChild(button);
+});
+
+const route = [
+  ...stops.map(s=>s.coords),
+  stops[6].coords,
+  stops[5].coords
+];
+
+L.polyline(route,{
+  color:'#b87958',
+  weight:3,
+  opacity:.85,
+  dashArray:'7,8'
+}).addTo(map);
+
+map.fitBounds(
+  L.latLngBounds(stops.map(s=>s.coords)),
+  {padding:[35,35]}
+);
+
 </script>
-</body></html>
+</body>
+</html>
